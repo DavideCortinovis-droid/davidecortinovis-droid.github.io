@@ -1,7 +1,7 @@
 # davidecortinovis-droid.github.io
 
-Personal academic website of Davide Cortinovis, Object Vision Group,
-CIMeC, University of Trento — <https://davidecortinovis-droid.github.io>.
+Personal academic website of Davide Cortinovis, Mur Lab,
+Western University — <https://davidecortinovis-droid.github.io>.
 
 Built with [Jekyll](https://jekyllrb.com/) and deployed to GitHub Pages by
 [`.github/workflows/publish.yaml`](.github/workflows/publish.yaml) on every push
