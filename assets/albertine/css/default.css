@@ -23,6 +23,14 @@ header {
   padding:32px 0;
   background-color:#fff;
 }
+  /* Orange like the section headings once the page turns white; the intro
+     screen rule below keeps them white on blue. */
+  header h1,
+  header h2 {
+    color:#ff5722;
+    -webkit-transition:color .5s;
+            transition:color .5s;
+  }
   header h1 {
     margin:0;
     line-height:24px;
@@ -260,14 +268,20 @@ header {
   -webkit-transition:background-color .5s;
           transition:background-color .5s;
 }
-.section-news  { background-color:#fff3ee; } /* peach */
-.section-pubs  { background-color:#e9f7f5; } /* mint */
-.section-talks { background-color:#f3eefb; } /* lilac */
+.section-news  { background-color:#ffe4d8; } /* peach */
+.section-pubs  { background-color:#cfeee8; } /* mint */
+.section-talks { background-color:#e4d9f7; } /* lilac */
 /* On the blue intro screen the panels are a faint white wash instead. */
 .intro-screen .section-news,
 .intro-screen .section-pubs,
 .intro-screen .section-talks {
   background-color:rgba(255,255,255,0.12);
+}
+
+/* News links a shade deeper than the theme blue, to stay readable on peach. */
+.section-news a,
+.section-news a:hover {
+  color:#1e88e5;
 }
 
 /* Publications: white cards, edged teal for journals and amber for preprints. */
