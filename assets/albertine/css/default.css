@@ -254,79 +254,143 @@ header {
 }
 
 /*******************
- * COLOUR
+ * COLOUR: MONDRIAN
  *******************/
-/* Blue, orange and yellow are the theme's own. Each list section gets a soft
-   tinted panel in one extra colour, and the contact links become coloured
-   round buttons. Section headings stay orange throughout. */
+/* Once the page turns white, an original Mondrian-style grid (img/mondrian.svg)
+   fades in behind everything, and each section is a white, black-framed box
+   with a strip of one primary colour. The blue intro screen, its switch to
+   white and the orange headings are unchanged. */
+:root {
+  --m-red:#d62718;
+  --m-yellow:#f7d117;
+  --m-blue:#1d4f9c;
+  --m-black:#111;
+}
+
+/* The grid sits on a fixed layer so it stays put while the page scrolls, and
+   fades with the same .5s as the background colour. */
+body::before {
+  content:"";
+  position:fixed;
+  top:0; right:0; bottom:0; left:0;
+  z-index:-1;
+  background:url(../../../img/mondrian.svg) center / cover no-repeat;
+  pointer-events:none;
+  -webkit-transition:opacity .5s;
+          transition:opacity .5s;
+}
+.intro-screen::before {
+  opacity:0;
+}
+
+/* A black rule under the fixed header, as in the paintings. */
+header {
+  border-bottom:6px solid transparent;
+}
+body:not(.intro-screen) header {
+  border-bottom-color:var(--m-black);
+}
+
+/* Boxes: the intro, each list section and the footer. */
+#section-about,
+.section-news,
+.section-pubs,
+.section-talks,
+footer .container {
+  background-color:#fff;
+  border:6px solid var(--m-black);
+  -webkit-transition:background-color .5s, border-color .5s;
+          transition:background-color .5s, border-color .5s;
+}
+#section-about {
+  margin-top:10px;
+  margin-bottom:36px;
+}
 .section-news,
 .section-pubs,
 .section-talks {
+  position:relative;
   margin-bottom:36px;
-  padding:36px 30px;
-  border-radius:18px;
-  -webkit-transition:background-color .5s;
-          transition:background-color .5s;
+  padding:36px 30px 36px 104px;
 }
-.section-news  { background-color:#ffe4d8; } /* peach */
-.section-pubs  { background-color:#cfeee8; } /* mint */
-.section-talks { background-color:#e4d9f7; } /* lilac */
-/* On the blue intro screen the panels are a faint white wash instead. */
+footer .container {
+  padding-top:12px;
+}
+/* On the blue screen the boxes dissolve into it: no white, no frame. */
+.intro-screen #section-about,
 .intro-screen .section-news,
 .intro-screen .section-pubs,
 .intro-screen .section-talks {
-  background-color:rgba(255,255,255,0.12);
+  background-color:transparent;
+  border-color:transparent;
 }
 
-/* News links a shade deeper than the theme blue, to stay readable on peach. */
-.section-news a,
-.section-news a:hover {
-  color:#1e88e5;
+/* The colour strip down the left of each section, hidden on the blue screen. */
+.section-news::before,
+.section-pubs::before,
+.section-talks::before {
+  content:"";
+  display:block;
+  position:absolute;
+  top:0; bottom:0; left:0;
+  width:70px;
+  border-right:6px solid var(--m-black);
+  -webkit-transition:opacity .5s;
+          transition:opacity .5s;
+}
+.section-news::before  { background-color:var(--m-red); }
+.section-pubs::before  { background-color:var(--m-yellow); }
+.section-talks::before { background-color:var(--m-blue); }
+.intro-screen .section-news::before,
+.intro-screen .section-pubs::before,
+.intro-screen .section-talks::before {
+  opacity:0;
 }
 
-/* Publications: white cards, edged teal for journals and amber for preprints. */
-.section-pubs a,
-.section-pubs a:hover {
-  color:#00796b;
+/* Links in the sections in Mondrian blue, darker than the theme's light blue
+   so they read well on white. The intro keeps its own link colours. */
+.section-news a,  .section-news a:hover,
+.section-pubs a,  .section-pubs a:hover,
+.section-talks a, .section-talks a:hover {
+  color:var(--m-blue);
 }
+
+/* Square date pills; News keeps orange, Posters & Talks go blue. */
+.dated-date {
+  border-radius:0;
+}
+.section-talks .dated-date {
+  background-color:var(--m-blue);
+}
+
+/* Publications: black-framed cards, edged blue for journals and yellow for
+   preprints, with a matching tag. */
 .section-pubs .pub {
   padding:12px 16px;
-  border-left:5px solid #00897b;
-  border-radius:8px;
+  border:3px solid var(--m-black);
+  border-left:12px solid var(--m-blue);
   background-color:#fff;
 }
 .section-pubs .pub-preprint {
-  border-left-color:#ffb300;
+  border-left-color:var(--m-yellow);
 }
 .pub-tag {
   display:inline-block;
   margin-bottom:4px;
   padding:1px 9px;
-  border-radius:999px;
-  background-color:#00897b;
+  background-color:var(--m-blue);
   color:#fff;
   font-size:11px;
   font-weight:bold;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-/* Dark text on amber: white on this yellow would be unreadable. */
 .pub-preprint .pub-tag {
-  background-color:#ffb300;
-  color:#4a3000;
+  background-color:var(--m-yellow);
+  color:var(--m-black);
 }
 
-/* Posters & Talks: purple pills and links on the lilac panel. */
-.section-talks a,
-.section-talks a:hover {
-  color:#6a3fb5;
-}
-.section-talks .dated-date {
-  background-color:#7e57c2;
-}
-
-/* Contact links as coloured round buttons with white icons. They sit on the
-   blue intro screen, so each has its own colour and a shadow to stand off it. */
+/* Contact links as round buttons in Mondrian's colours plus black. */
 .contact-icons {
   display:flex;
   flex-wrap:wrap;
@@ -356,13 +420,19 @@ header {
   .contact-icons .contact-item i {
     line-height:52px;
   }
-  #email-link            { background-color:#ff5722; }
-  .contact-google-scholar { background-color:#1565c0; }
+  #email-link             { background-color:var(--m-red); }
+  .contact-google-scholar { background-color:var(--m-blue); }
   .contact-github         { background-color:#333; }
-  .contact-linkedin       { background-color:#0a66c2; }
-  .contact-bluesky        { background-color:#00897b; }
+  .contact-linkedin       { background-color:var(--m-blue); }
   .contact-orcid          { background-color:#a6ce39; }
-  .contact-cv             { background-color:#7e57c2; }
+  .contact-cv             { background-color:var(--m-black); }
+  /* Black icon on yellow: white would not show. */
+  .contact-icons .contact-bluesky,
+  .contact-icons .contact-bluesky:hover,
+  .contact-icons .contact-bluesky:focus {
+    background-color:var(--m-yellow);
+    color:var(--m-black);
+  }
   /* The CV button, and the email one once clicked, carry text: a pill. */
   .contact-icons .contact-item.contact-cv,
   .contact-icons .contact-item.revealed {
@@ -376,12 +446,22 @@ header {
     vertical-align:baseline;
   }
 
+/* On a phone the colour strip runs across the top of each box instead. */
 @media (max-width:767px) {
   .section-news,
   .section-pubs,
   .section-talks {
-    padding:24px 16px;
-    border-radius:14px;
+    padding:44px 16px 24px;
+  }
+  .section-news::before,
+  .section-pubs::before,
+  .section-talks::before {
+    right:0;
+    bottom:auto;
+    width:auto;
+    height:18px;
+    border-right:0;
+    border-bottom:6px solid var(--m-black);
   }
   .contact-icons {
     gap:8px;

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<rect width="1600" height="1000" fill="#f4f1e8"/>
+<g stroke="#111" stroke-width="16">
+<rect x="0" y="0" width="210" height="170" fill="#d62718"/>
+<rect x="210" y="0" width="420" height="170" fill="#f4f1e8"/>
+<rect x="630" y="0" width="300" height="90" fill="#f4f1e8"/>
+<rect x="630" y="90" width="300" height="80" fill="#f7d117"/>
+<rect x="930" y="0" width="450" height="170" fill="#f4f1e8"/>
+<rect x="1380" y="0" width="220" height="300" fill="#1d4f9c"/>
+<rect x="0" y="170" width="210" height="400" fill="#f4f1e8"/>
+<rect x="210" y="170" width="720" height="400" fill="#f4f1e8"/>
+<rect x="930" y="170" width="450" height="400" fill="#f4f1e8"/>
+<rect x="1380" y="300" width="220" height="270" fill="#f4f1e8"/>
+<rect x="0" y="570" width="110" height="430" fill="#1d4f9c"/>
+<rect x="110" y="570" width="520" height="250" fill="#f4f1e8"/>
+<rect x="110" y="820" width="520" height="180" fill="#f7d117"/>
+<rect x="630" y="570" width="550" height="430" fill="#f4f1e8"/>
+<rect x="1180" y="570" width="420" height="190" fill="#d62718"/>
+<rect x="1180" y="760" width="420" height="240" fill="#f4f1e8"/>
+</g></svg>
