@@ -244,3 +244,150 @@ header {
       font-size:16px;
     }
 }
+
+/*******************
+ * COLOUR
+ *******************/
+/* Blue, orange and yellow are the theme's own. Each list section gets a soft
+   tinted panel in one extra colour, and the contact links become coloured
+   round buttons. Section headings stay orange throughout. */
+.section-news,
+.section-pubs,
+.section-talks {
+  margin-bottom:36px;
+  padding:36px 30px;
+  border-radius:18px;
+  -webkit-transition:background-color .5s;
+          transition:background-color .5s;
+}
+.section-news  { background-color:#fff3ee; } /* peach */
+.section-pubs  { background-color:#e9f7f5; } /* mint */
+.section-talks { background-color:#f3eefb; } /* lilac */
+/* On the blue intro screen the panels are a faint white wash instead. */
+.intro-screen .section-news,
+.intro-screen .section-pubs,
+.intro-screen .section-talks {
+  background-color:rgba(255,255,255,0.12);
+}
+
+/* Publications: white cards, edged teal for journals and amber for preprints. */
+.section-pubs a,
+.section-pubs a:hover {
+  color:#00796b;
+}
+.section-pubs .pub {
+  padding:12px 16px;
+  border-left:5px solid #00897b;
+  border-radius:8px;
+  background-color:#fff;
+}
+.section-pubs .pub-preprint {
+  border-left-color:#ffb300;
+}
+.pub-tag {
+  display:inline-block;
+  margin-bottom:4px;
+  padding:1px 9px;
+  border-radius:999px;
+  background-color:#00897b;
+  color:#fff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+/* Dark text on amber: white on this yellow would be unreadable. */
+.pub-preprint .pub-tag {
+  background-color:#ffb300;
+  color:#4a3000;
+}
+
+/* Posters & Talks: purple pills and links on the lilac panel. */
+.section-talks a,
+.section-talks a:hover {
+  color:#6a3fb5;
+}
+.section-talks .dated-date {
+  background-color:#7e57c2;
+}
+
+/* Contact links as coloured round buttons with white icons. They sit on the
+   blue intro screen, so each has its own colour and a shadow to stand off it. */
+.contact-icons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.contact-icons .contact-item {
+  width:52px;
+  height:52px;
+  margin:0;
+  padding:0;
+  border-radius:26px;
+  color:#fff;
+  font-size:24px;
+  line-height:52px;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.18);
+  -webkit-transition:transform .15s;
+          transition:transform .15s;
+}
+/* Only colour and lift on hover, so a hovered pill keeps its width. */
+.contact-icons .contact-item:hover,
+.contact-icons .contact-item:focus {
+  color:#fff;
+  text-decoration:none;
+  transform:translateY(-2px);
+}
+  .contact-icons .contact-item i {
+    line-height:52px;
+  }
+  #email-link            { background-color:#ff5722; }
+  .contact-google-scholar { background-color:#1565c0; }
+  .contact-github         { background-color:#333; }
+  .contact-linkedin       { background-color:#0a66c2; }
+  .contact-bluesky        { background-color:#00897b; }
+  .contact-orcid          { background-color:#a6ce39; }
+  .contact-cv             { background-color:#7e57c2; }
+  /* The CV button, and the email one once clicked, carry text: a pill. */
+  .contact-icons .contact-item.contact-cv,
+  .contact-icons .contact-item.revealed {
+    width:auto;
+    padding:0 18px;
+  }
+  .contact-icons .contact-label {
+    margin-left:8px;
+    font-size:16px;
+    font-weight:bold;
+    vertical-align:baseline;
+  }
+
+@media (max-width:767px) {
+  .section-news,
+  .section-pubs,
+  .section-talks {
+    padding:24px 16px;
+    border-radius:14px;
+  }
+  .contact-icons {
+    gap:8px;
+  }
+  .contact-icons .contact-item {
+    width:44px;
+    height:44px;
+    font-size:20px;
+    line-height:44px;
+  }
+    .contact-icons .contact-item i {
+      line-height:44px;
+    }
+  .contact-icons .contact-item.contact-cv,
+  .contact-icons .contact-item.revealed {
+    width:auto;
+    padding:0 14px;
+  }
+  .contact-icons .contact-label {
+    margin-left:6px;
+    font-size:15px;
+  }
+}

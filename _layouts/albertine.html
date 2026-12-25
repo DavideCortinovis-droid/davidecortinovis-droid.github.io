@@ -16,6 +16,8 @@ Adapted for davidecortinovis-droid.github.io:
     dropped `video_url`)
   - Font Awesome 4.1 -> 6.7.2 plus Academicons, for GitHub/Bluesky/Scholar icons
   - protocol-relative CDN URLs made https, dead MaxCDN IE8 shim removed
+  - colour: tinted panel per section, publication cards with a Preprint /
+    Journal tag, and the contact links as coloured round buttons
 
 ####
 
@@ -167,7 +169,7 @@ It is threatened by habitat loss.
           </a>
 
           {% for profile in site.data.personal.profiles %}
-            <a class="contact-item" href="{{ profile.url }}"
+            <a class="contact-item contact-{{ profile.network | downcase | replace: ' ', '-' }}" href="{{ profile.url }}"
                title="{{ profile.network }}" aria-label="{{ profile.network }}">
               {% case profile.network %}
                 {% when 'Google Scholar' %}
@@ -193,7 +195,7 @@ It is threatened by habitat loss.
               An absolute URL (Google Drive) is used as-is; a repo-relative path
               gets the baseurl prefix.
             {% endcomment %}
-            <a class="contact-item"
+            <a class="contact-item contact-cv"
                href="{% if site.data.personal.cv contains '://' %}{{ site.data.personal.cv }}{% else %}{{ site.baseurl }}{{ site.data.personal.cv }}{% endif %}"
                title="CV">
               <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span class="contact-label">CV</span>
@@ -209,7 +211,7 @@ It is threatened by habitat loss.
   <!-- ==================== -->
   <!-- NEWS -->
   <!-- ==================== -->
-  <section class="container">
+  <section class="container section-news">
     <div class="row">
       <div class="col-md-9">
         <h3>News</h3>
@@ -277,13 +279,14 @@ It is threatened by habitat loss.
   <!-- ==================== -->
   <!-- PUBLICATIONS -->
   <!-- ==================== -->
-  <section class="container">
+  <section class="container section-pubs">
     <div class="row">
       <div class="col-md-9">
         <h3>Publications</h3>
 
         {% for publication in site.data.publications %}
-          <p>
+          <p class="pub pub-{{ publication.type }}">
+            {% if publication.type %}<span class="pub-tag">{% if publication.type == 'journal' %}Journal{% else %}Preprint{% endif %}</span><br>{% endif %}
             <b>
               {% if publication.url %}
                 <a href="{{ publication.url }}">
@@ -313,7 +316,7 @@ It is threatened by habitat loss.
   <!-- ==================== -->
   <!-- POSTERS & TALKS -->
   <!-- ==================== -->
-  <section class="container">
+  <section class="container section-talks">
     <div class="row">
       <div class="col-md-9">
         <h3>Posters &amp; Talks</h3>
@@ -394,7 +397,9 @@ It is threatened by habitat loss.
         var link = $(this);
         var address = window.atob(link.data('email'));
 
-        link.attr('href', 'mailto:' + address)
+        // `revealed` widens the round button into a pill to fit the address.
+        link.addClass('revealed')
+            .attr('href', 'mailto:' + address)
             .attr('title', address)
             .find('.sr-only').text(address).removeClass('sr-only')
             .addClass('contact-label');
