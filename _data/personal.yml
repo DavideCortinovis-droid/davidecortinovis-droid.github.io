@@ -28,10 +28,6 @@ profiles:
     network: Google Scholar
     url: https://scholar.google.com/citations?user=vYwlWZUAAAAJ&hl=en
   -
-    network: GitHub
-    username: DavideCortinovis-droid
-    url: https://github.com/DavideCortinovis-droid
-  -
     network: LinkedIn
     url: https://www.linkedin.com/in/davide-cortinovis-a59907174/
   -
