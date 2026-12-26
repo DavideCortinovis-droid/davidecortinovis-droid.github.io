@@ -355,6 +355,10 @@ header {
   --l-jade:#2f4a2a;
   --l-brown:#6b4a0f;
 }
+/* The jungle colours are also the default, so a page that arrives without a
+   theme class (for example an older copy still in a browser's cache) still
+   gets a full set of colours instead of none. */
+:root,
 .theme-jungle {
   --intro-bg:#44a9eb;
   --intro-image:none;
@@ -436,6 +440,7 @@ body::before {
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
+body::before,
 .theme-jungle::before  { background-image:url(../../../img/jungle.svg); }
 .theme-lacquer::before { background-image:url(../../../img/lacquer.svg); }
 .intro-screen::before {
@@ -499,15 +504,15 @@ footer .container {
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
-.theme-jungle .section-news::before,
-.theme-jungle .section-pubs::before,
-.theme-jungle .section-talks::before {
+.section-news::before,
+.section-pubs::before,
+.section-talks::before {
   background-image:url(../../../img/jungle.svg);
   background-size:900px auto;
 }
-.theme-jungle .section-news::before  { background-position:5% 90%; }
-.theme-jungle .section-pubs::before  { background-position:95% 70%; }
-.theme-jungle .section-talks::before { background-position:40% 100%; }
+.section-news::before  { background-position:5% 90%; }
+.section-pubs::before  { background-position:95% 70%; }
+.section-talks::before { background-position:40% 100%; }
 .theme-lacquer .section-news::before,
 .theme-lacquer .section-pubs::before,
 .theme-lacquer .section-talks::before {
@@ -796,9 +801,9 @@ footer a,  footer a:hover,
     border-bottom:var(--strip-border);
     border-radius:var(--panel-radius) var(--panel-radius) 0 0;
   }
-  .theme-jungle .section-news::before,
-  .theme-jungle .section-pubs::before,
-  .theme-jungle .section-talks::before {
+  .section-news::before,
+  .section-pubs::before,
+  .section-talks::before {
     background-size:500px auto;
   }
   .theme-lacquer .section-news::before,
