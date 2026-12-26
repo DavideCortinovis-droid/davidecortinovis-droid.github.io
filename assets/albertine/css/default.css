@@ -254,27 +254,33 @@ header {
 }
 
 /*******************
- * COLOUR: MONDRIAN
+ * COLOUR: WATERCOLOUR
  *******************/
-/* Once the page turns white, an original Mondrian-style grid (img/mondrian.svg)
-   fades in behind everything, and each section is a white, black-framed box
-   with a strip of one primary colour. The blue intro screen, its switch to
-   white and the orange headings are unchanged. */
+/* Once the page turns white, soft watercolour washes (img/watercolour.svg)
+   fade in behind everything, and each section is a soft white card with a
+   faded strip of colour. The blue intro screen, its switch to white and the
+   orange headings are unchanged. */
 :root {
-  --m-red:#d62718;
-  --m-yellow:#f7d117;
-  --m-blue:#1d4f9c;
-  --m-black:#111;
+  --w-pink:#ff8fab;
+  --w-yellow:#ffb703;
+  --w-sky:#8ecae6;
+  --w-green:#90be6d;
+  --w-violet:#c77dff;
+  --w-cyan:#4cc9f0;
+  /* Deeper shades of the washes, for text and white-on-colour labels. */
+  --w-blue-ink:#2b6f99;
+  --w-blue-deep:#3a8fb7;
+  --w-violet-deep:#9d4edd;
 }
 
-/* The grid sits on a fixed layer so it stays put while the page scrolls, and
-   fades with the same .5s as the background colour. */
+/* The washes sit on a fixed layer so they stay put while the page scrolls,
+   and fade with the same .5s as the background colour. */
 body::before {
   content:"";
   position:fixed;
   top:0; right:0; bottom:0; left:0;
   z-index:-1;
-  background:url(../../../img/mondrian.svg) center / cover no-repeat;
+  background:url(../../../img/watercolour.svg) center / cover no-repeat;
   pointer-events:none;
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
@@ -283,24 +289,18 @@ body::before {
   opacity:0;
 }
 
-/* A black rule under the fixed header, as in the paintings. */
-header {
-  border-bottom:6px solid transparent;
-}
-body:not(.intro-screen) header {
-  border-bottom-color:var(--m-black);
-}
-
-/* Boxes: the intro, each list section and the footer. */
+/* Cards: the intro, each list section and the footer. Slightly see-through,
+   so the washes glow faintly behind the text. */
 #section-about,
 .section-news,
 .section-pubs,
 .section-talks,
 footer .container {
-  background-color:#fff;
-  border:6px solid var(--m-black);
-  -webkit-transition:background-color .5s, border-color .5s;
-          transition:background-color .5s, border-color .5s;
+  border-radius:18px;
+  background-color:rgba(255,255,255,0.9);
+  box-shadow:0 4px 30px rgba(120,80,160,0.12);
+  -webkit-transition:background-color .5s, box-shadow .5s;
+          transition:background-color .5s, box-shadow .5s;
 }
 #section-about {
   margin-top:10px;
@@ -311,21 +311,22 @@ footer .container {
 .section-talks {
   position:relative;
   margin-bottom:36px;
-  padding:36px 30px 36px 104px;
+  padding:36px 30px 36px 66px;
 }
 footer .container {
   padding-top:12px;
 }
-/* On the blue screen the boxes dissolve into it: no white, no frame. */
+/* On the blue screen the cards dissolve into it. */
 .intro-screen #section-about,
 .intro-screen .section-news,
 .intro-screen .section-pubs,
 .intro-screen .section-talks {
   background-color:transparent;
-  border-color:transparent;
+  box-shadow:none;
 }
 
-/* The colour strip down the left of each section, hidden on the blue screen. */
+/* The colour strip down the left of each section, two washes bleeding into
+   each other and fading out to the right. Hidden on the blue screen. */
 .section-news::before,
 .section-pubs::before,
 .section-talks::before {
@@ -333,64 +334,69 @@ footer .container {
   display:block;
   position:absolute;
   top:0; bottom:0; left:0;
-  width:70px;
-  border-right:6px solid var(--m-black);
+  width:30px;
+  border-radius:18px 0 0 18px;
+  opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg, #000 55%, transparent);
+          mask-image:linear-gradient(90deg, #000 55%, transparent);
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
-.section-news::before  { background-color:var(--m-red); }
-.section-pubs::before  { background-color:var(--m-yellow); }
-.section-talks::before { background-color:var(--m-blue); }
+.section-news::before  { background:linear-gradient(var(--w-pink), var(--w-yellow)); }
+.section-pubs::before  { background:linear-gradient(var(--w-sky), var(--w-green)); }
+.section-talks::before { background:linear-gradient(var(--w-violet), var(--w-cyan)); }
 .intro-screen .section-news::before,
 .intro-screen .section-pubs::before,
 .intro-screen .section-talks::before {
   opacity:0;
 }
 
-/* Links in the sections in Mondrian blue, darker than the theme's light blue
-   so they read well on white. The intro keeps its own link colours. */
+/* Links in the sections in a deep watercolour blue. The intro keeps its own. */
 .section-news a,  .section-news a:hover,
 .section-pubs a,  .section-pubs a:hover,
 .section-talks a, .section-talks a:hover {
-  color:var(--m-blue);
+  color:var(--w-blue-ink);
 }
 
-/* Square date pills; News keeps orange, Posters & Talks go blue. */
+/* Round date pills; News keeps orange, Posters & Talks go violet. */
 .dated-date {
-  border-radius:0;
+  border-radius:999px;
 }
 .section-talks .dated-date {
-  background-color:var(--m-blue);
+  background-color:var(--w-violet-deep);
 }
 
-/* Publications: black-framed cards, edged blue for journals and yellow for
-   preprints, with a matching tag. */
+/* Publications: tinted cards, sky blue for journals and yellow for preprints,
+   with a matching tag. */
 .section-pubs .pub {
   padding:12px 16px;
-  border:3px solid var(--m-black);
-  border-left:12px solid var(--m-blue);
-  background-color:#fff;
+  border-left:8px solid var(--w-sky);
+  border-radius:12px;
+  background-color:#f2f9fc;
 }
 .section-pubs .pub-preprint {
-  border-left-color:var(--m-yellow);
+  border-left-color:var(--w-yellow);
+  background-color:#fff8e6;
 }
 .pub-tag {
   display:inline-block;
   margin-bottom:4px;
   padding:1px 9px;
-  background-color:var(--m-blue);
+  border-radius:999px;
+  background-color:var(--w-blue-deep);
   color:#fff;
   font-size:11px;
   font-weight:bold;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
+/* Dark text on yellow: white would not show. */
 .pub-preprint .pub-tag {
-  background-color:var(--m-yellow);
-  color:var(--m-black);
+  background-color:var(--w-yellow);
+  color:#4a3000;
 }
 
-/* Contact links as round buttons in Mondrian's colours plus black. */
+/* Contact links as round buttons in deeper shades of the washes. */
 .contact-icons {
   display:flex;
   flex-wrap:wrap;
@@ -420,18 +426,18 @@ footer .container {
   .contact-icons .contact-item i {
     line-height:52px;
   }
-  #email-link             { background-color:var(--m-red); }
-  .contact-google-scholar { background-color:var(--m-blue); }
+  #email-link             { background-color:#e85a7f; }
+  .contact-google-scholar { background-color:var(--w-blue-deep); }
   .contact-github         { background-color:#333; }
-  .contact-linkedin       { background-color:var(--m-blue); }
+  .contact-linkedin       { background-color:#5a9e3d; }
   .contact-orcid          { background-color:#a6ce39; }
-  .contact-cv             { background-color:var(--m-black); }
-  /* Black icon on yellow: white would not show. */
+  .contact-cv             { background-color:var(--w-violet-deep); }
+  /* Dark icon on yellow: white would not show. */
   .contact-icons .contact-bluesky,
   .contact-icons .contact-bluesky:hover,
   .contact-icons .contact-bluesky:focus {
-    background-color:var(--m-yellow);
-    color:var(--m-black);
+    background-color:var(--w-yellow);
+    color:#4a3000;
   }
   /* The CV button, and the email one once clicked, carry text: a pill. */
   .contact-icons .contact-item.contact-cv,
@@ -446,12 +452,12 @@ footer .container {
     vertical-align:baseline;
   }
 
-/* On a phone the colour strip runs across the top of each box instead. */
+/* On a phone the colour strip runs across the top of each card instead. */
 @media (max-width:767px) {
   .section-news,
   .section-pubs,
   .section-talks {
-    padding:44px 16px 24px;
+    padding:40px 16px 24px;
   }
   .section-news::before,
   .section-pubs::before,
@@ -459,10 +465,14 @@ footer .container {
     right:0;
     bottom:auto;
     width:auto;
-    height:18px;
-    border-right:0;
-    border-bottom:6px solid var(--m-black);
+    height:20px;
+    border-radius:18px 18px 0 0;
+    -webkit-mask-image:linear-gradient(180deg, #000 45%, transparent);
+            mask-image:linear-gradient(180deg, #000 45%, transparent);
   }
+  .section-news::before  { background:linear-gradient(90deg, var(--w-pink), var(--w-yellow)); }
+  .section-pubs::before  { background:linear-gradient(90deg, var(--w-sky), var(--w-green)); }
+  .section-talks::before { background:linear-gradient(90deg, var(--w-violet), var(--w-cyan)); }
   .contact-icons {
     gap:8px;
   }
