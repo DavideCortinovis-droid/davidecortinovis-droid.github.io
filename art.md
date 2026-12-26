@@ -3,16 +3,15 @@ layout: page
 title: Art
 permalink: /art/
 description: >
-  The art behind the look of Davide Cortinovis's website, and his photos.
+  The art behind the look of Davide Cortinovis's website, from Henri
+  Rousseau's jungles to Vietnamese lacquer painting, and his photos.
 ---
 
 ## The look of this website
 
-The colours and textures of this site are inspired by **Vietnamese lacquer painting**, known in Vietnamese as *sơn mài*. *Sơn* is the lacquer, a resin tapped from the *sơn* tree, and *mài* means to grind or polish, which is how the pictures are made.
+The colours and textures of the main page are inspired by Henri Rousseau, a French painter. While the settings of his paintings are often jungles, Rousseau never left France and he got inspired by visiting botanical gardens in Paris.
 
-A lacquer painting is built up from the back, layer after layer, on a black lacquered board. The artist sets down coloured lacquer, gold and silver leaf, and fragments of eggshell, then grinds the surface back so that the hidden layers reappear: gold starts to glow and the eggshell turns into a fine crackle. The medium became a form of fine art painting in Hanoi in the 1930s, at the Indochina Fine Arts College.
-
-That is where the gold of the opening screen and the black, red, gold and ivory of the rest of the page come from. The painting in the background, with its silver moon, cranes, eggshell mountains, bamboo and lotus, was made for this site. It is not a copy of any existing artwork.
+The project page is instead inspired by Vietnamese lacquer painting, or *sơn mài* (*sơn* is the lacquer, the resin from the *sơn* tree, and *mài* means to grind or polish); this is possibly my favourite form of art (aside from street art, of course!). I discovered *sơn mài* while living in Sài Gòn, visiting the Ho Chi Minh City Fine Arts Museum. Below you can see a set of (badly taken) photos of the art from the museum, mostly by the late artist Nguyễn Gia Trí.
 
 ## Photos
 

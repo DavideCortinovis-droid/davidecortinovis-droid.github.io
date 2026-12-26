@@ -16,10 +16,11 @@ Adapted for davidecortinovis-droid.github.io:
     dropped `video_url`)
   - Font Awesome 4.1 -> 6.7.2 plus Academicons, for GitHub/Bluesky/Scholar icons
   - protocol-relative CDN URLs made https, dead MaxCDN IE8 shim removed
-  - colour: a gold-leaf intro screen that turns into a Vietnamese
-    lacquer-style painting, with ivory section panels framed in gold,
-    publication cards with a Preprint / Journal tag, and the contact links as
-    coloured round buttons
+  - colour: the light blue intro screen turns into an original jungle in the
+    naive style of Henri Rousseau (theme-jungle), with cream section panels
+    framed in dark green, publication cards with a Preprint / Journal tag, and
+    the contact links as coloured round buttons. The other pages use the
+    Vietnamese lacquer theme (theme-lacquer)
   - head, header and footer moved to _includes/ so the Projects and Art pages
     (_layouts/page.html) share them; the header carries links to those pages
 
@@ -39,7 +40,7 @@ It is threatened by habitat loss.
 <head>
   {% include head.html %}
 </head>
-<body class="intro-screen">
+<body class="intro-screen theme-jungle">
 
   {% include header.html %}
 

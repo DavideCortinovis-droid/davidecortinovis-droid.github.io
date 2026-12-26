@@ -37,8 +37,12 @@ header {
     font-weight:bold;
     font-size:18px;
   }
+    /* The name links home but keeps the header's colour, on the intro screen
+       too, where links would otherwise turn the intro's link colour. */
     header h1 a,
-    header h1 a:hover {
+    header h1 a:hover,
+    .intro-screen header h1 a,
+    .intro-screen header h1 a:hover {
       color:inherit;
       text-decoration:none;
     }
@@ -53,10 +57,6 @@ footer {
   line-height:20px;
   font-size:14px;
 }
-  footer a,
-  footer a:hover {
-    color:#9b2226;
-  }
 
 /*******************
  * SECTION
@@ -83,36 +83,29 @@ section {
   section p small {
     opacity:0.65;
   }
-  section a,
-  section a:hover {
-    color:#9b2226;
-  }
+
 
 /*******************
  * INTRO SCREEN
  *******************/
-/* Gold leaf, as laid in Vietnamese lacquer painting: warm gold in faint square
-   sheets with a soft sheen. Fixed attachment keeps the sheets of the header and
-   the page lined up. Text is dark lacquer brown and links vermilion, because
-   white would not read on gold. */
+/* The opening screen of the homepage. Its colours come from the page's theme
+   (see COLOUR THEMES below): light blue for the jungle homepage, gold leaf for
+   the lacquer theme. */
 .intro-screen,
 .intro-screen header {
-  background-color:#e3b23c;
-  background-image:
-    linear-gradient(135deg, rgba(255,244,200,0.45), rgba(255,244,200,0) 35%, rgba(255,244,200,0.25) 65%, rgba(150,100,0,0.12)),
-    repeating-linear-gradient(0deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px),
-    repeating-linear-gradient(90deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px);
+  background-color:var(--intro-bg);
+  background-image:var(--intro-image);
   background-attachment:fixed;
-  color:#2a0906;
+  color:var(--intro-fg);
 }
   .intro-screen h1,
   .intro-screen h2,
   .intro-screen h3 {
-    color:#2a0906;
+    color:var(--intro-fg);
   }
   .intro-screen a,
   .intro-screen a:hover {
-    color:#9b2226;
+    color:var(--intro-link);
   }
 
 /*******************
@@ -295,9 +288,9 @@ header {
   }
     .site-nav a {
       padding:6px 14px;
-      border:2px solid #c9a227;
+      border:2px solid var(--nav-border);
       border-radius:999px;
-      color:#9b2226;
+      color:var(--nav-fg);
       font-size:15px;
       font-weight:bold;
       letter-spacing:.03em;
@@ -308,21 +301,21 @@ header {
     .site-nav a:hover,
     .site-nav a:focus,
     .site-nav a[aria-current="page"] {
-      background-color:#9b2226;
-      border-color:#9b2226;
-      color:#fdf3df;
+      background-color:var(--nav-active-bg);
+      border-color:var(--nav-active-bg);
+      color:var(--nav-active-fg);
     }
-    /* On the gold intro screen: dark outlines, and dark fill when active. */
+    /* On the intro screen, outlines and fill in the intro's own colours. */
     .intro-screen .site-nav a {
-      border-color:rgba(42,9,6,0.55);
-      color:#2a0906;
+      border-color:var(--intro-nav-border);
+      color:var(--intro-fg);
     }
     .intro-screen .site-nav a:hover,
     .intro-screen .site-nav a:focus,
     .intro-screen .site-nav a[aria-current="page"] {
-      background-color:#2a0906;
-      border-color:#2a0906;
-      color:#f6dc8a;
+      background-color:var(--intro-fg);
+      border-color:var(--intro-fg);
+      color:var(--intro-nav-active-fg);
     }
 
 @media (max-width:767px) {
@@ -341,13 +334,17 @@ header {
 }
 
 /*******************
- * COLOUR: LACQUER
+ * COLOUR THEMES
  *******************/
-/* After the gold intro, the page turns into a Vietnamese lacquer-style
-   painting (img/lacquer.svg, an original made for this site): black and red
-   lacquer, a silver-leaf moon, cranes, eggshell-inlay mountains, gold bamboo
-   and vermilion lotus. Sections sit on ivory panels framed gold, black, gold,
-   like a lacquered board. The orange headings are unchanged. */
+/* Each page picks a theme with a class on <body>:
+     theme-jungle  - the homepage: an original jungle in the naive style of
+                     Henri Rousseau (img/jungle.svg), cream panels framed in
+                     dark green, after a light blue intro screen.
+     theme-lacquer - Projects and Art: an original Vietnamese lacquer-style
+                     painting (img/lacquer.svg), ivory panels framed gold,
+                     black, gold, with a gold-leaf intro screen if ever used.
+   The structure below is shared; the themes only set colours and the
+   painting. Orange section headings are the same in both. */
 :root {
   --l-black:#2a0906;
   --l-red:#9b2226;
@@ -358,26 +355,96 @@ header {
   --l-jade:#2f4a2a;
   --l-brown:#6b4a0f;
 }
+.theme-jungle {
+  --intro-bg:#44a9eb;
+  --intro-image:none;
+  --intro-fg:#fff;
+  --intro-link:#fff59d;
+  --intro-nav-border:rgba(255,255,255,0.7);
+  --intro-nav-active-fg:#1f78b4;
+  --nav-border:#52b788;
+  --nav-fg:#1b4332;
+  --nav-active-bg:#2d6a4f;
+  --nav-active-fg:#fff;
+  --rule:0 4px 0 #1b4332;
+  --panel-bg:#fdf8ea;
+  --panel-radius:10px;
+  --panel-shadow:0 0 0 4px #1b4332, 0 10px 30px rgba(16,48,42,0.35);
+  --strip-border:4px solid #1b4332;
+  --link:#2d6a4f;
+  --talk-pill:#2d6a4f;
+  --pub-edge:#40916c;  --pub-bg:#eef5e9;
+  --pre-edge:#e76f51;  --pre-bg:#fcefe6;
+  --pub-tag-bg:#2d6a4f; --pub-tag-fg:#fff;
+  --pre-tag-bg:#e76f51; --pre-tag-fg:#fff;
+  --btn-ring:0 2px 6px rgba(0,0,0,0.25);
+  --btn-email:#d62828;
+  --btn-scholar:#2d6a4f;
+  --btn-linkedin:#386641;
+  --btn-cv:#e76f51;
+  --btn-bluesky:#ffb703;
+  --btn-bluesky-fg:#3a2600;
+}
+.theme-lacquer {
+  /* Gold leaf laid in faint square sheets, with dark text: white would not
+     read on gold. */
+  --intro-bg:#e3b23c;
+  --intro-image:
+    linear-gradient(135deg, rgba(255,244,200,0.45), rgba(255,244,200,0) 35%, rgba(255,244,200,0.25) 65%, rgba(150,100,0,0.12)),
+    repeating-linear-gradient(0deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px);
+  --intro-fg:#2a0906;
+  --intro-link:#9b2226;
+  --intro-nav-border:rgba(42,9,6,0.55);
+  --intro-nav-active-fg:#f6dc8a;
+  --nav-border:var(--l-gold);
+  --nav-fg:var(--l-red);
+  --nav-active-bg:var(--l-red);
+  --nav-active-fg:#fdf3df;
+  --rule:0 3px 0 var(--l-gold), 0 7px 0 var(--l-black);
+  --panel-bg:var(--l-ivory);
+  --panel-radius:6px;
+  --panel-shadow:0 0 0 3px var(--l-gold), 0 0 0 7px var(--l-black), 0 0 0 9px var(--l-gold), 0 14px 34px rgba(0,0,0,0.5);
+  --strip-border:3px solid var(--l-gold);
+  --link:var(--l-red);
+  --talk-pill:var(--l-red);
+  --pub-edge:var(--l-gold);      --pub-bg:#fffaf0;
+  --pre-edge:var(--l-vermilion); --pre-bg:#fdf0e8;
+  --pub-tag-bg:var(--l-black);   --pub-tag-fg:var(--l-gold-light);
+  --pre-tag-bg:var(--l-vermilion); --pre-tag-fg:#fff;
+  --btn-ring:0 0 0 2px var(--l-gold), 0 2px 6px rgba(0,0,0,0.25);
+  --btn-email:var(--l-vermilion);
+  --btn-scholar:var(--l-black);
+  --btn-linkedin:var(--l-brown);
+  --btn-cv:var(--l-red);
+  /* Lotus-leaf green with a gold butterfly: yellow would vanish on gold. */
+  --btn-bluesky:var(--l-jade);
+  --btn-bluesky-fg:var(--l-gold-light);
+}
 
 /* The painting sits on a fixed layer so it stays put while the page scrolls,
-   and fades with the same .5s as the background colour. */
+   and fades in with the same .5s as the background colour. */
 body::before {
   content:"";
   position:fixed;
   top:0; right:0; bottom:0; left:0;
   z-index:-1;
-  background:url(../../../img/lacquer.svg) center / cover no-repeat;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
   pointer-events:none;
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
+.theme-jungle::before  { background-image:url(../../../img/jungle.svg); }
+.theme-lacquer::before { background-image:url(../../../img/lacquer.svg); }
 .intro-screen::before {
   opacity:0;
 }
 
-/* A gold and black rule under the white header, like a lacquer frame. */
+/* A rule under the white header, in the theme's frame colours. */
 body:not(.intro-screen) header {
-  box-shadow:0 3px 0 var(--l-gold), 0 7px 0 var(--l-black);
+  box-shadow:var(--rule);
 }
 
 /* Panels: the intro, each list section, the footer and the sub-pages. */
@@ -387,9 +454,9 @@ body:not(.intro-screen) header {
 .section-talks,
 footer .container,
 .page-panel {
-  border-radius:6px;
-  background-color:var(--l-ivory);
-  box-shadow:0 0 0 3px var(--l-gold), 0 0 0 7px var(--l-black), 0 0 0 9px var(--l-gold), 0 14px 34px rgba(0,0,0,0.5);
+  border-radius:var(--panel-radius);
+  background-color:var(--panel-bg);
+  box-shadow:var(--panel-shadow);
   -webkit-transition:background-color .5s, box-shadow .5s;
           transition:background-color .5s, box-shadow .5s;
 }
@@ -408,7 +475,7 @@ footer .container {
   margin-bottom:48px;
   padding-top:12px;
 }
-/* On the gold screen the panels dissolve into it. */
+/* On the intro screen the panels dissolve into it. */
 .intro-screen #section-about,
 .intro-screen .section-news,
 .intro-screen .section-pubs,
@@ -417,9 +484,8 @@ footer .container {
   box-shadow:none;
 }
 
-/* The strip down the left of each section is a slice of the painting:
-   lotus for News, the moon for Publications, bamboo for Posters & Talks.
-   Hidden on the gold screen. */
+/* The strip down the left of each section is a slice of the painting.
+   Hidden on the intro screen. */
 .section-news::before,
 .section-pubs::before,
 .section-talks::before {
@@ -428,72 +494,81 @@ footer .container {
   position:absolute;
   top:0; bottom:0; left:0;
   width:60px;
-  border-right:3px solid var(--l-gold);
-  border-radius:6px 0 0 6px;
-  background-image:url(../../../img/lacquer.svg);
-  background-size:1400px auto;
+  border-right:var(--strip-border);
+  border-radius:var(--panel-radius) 0 0 var(--panel-radius);
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
-.section-news::before  { background-position:22% 84%; }
-.section-pubs::before  { background-position:80% 20%; }
-.section-talks::before { background-position:4% 60%; }
+.theme-jungle .section-news::before,
+.theme-jungle .section-pubs::before,
+.theme-jungle .section-talks::before {
+  background-image:url(../../../img/jungle.svg);
+  background-size:900px auto;
+}
+.theme-jungle .section-news::before  { background-position:5% 90%; }
+.theme-jungle .section-pubs::before  { background-position:95% 70%; }
+.theme-jungle .section-talks::before { background-position:40% 100%; }
+.theme-lacquer .section-news::before,
+.theme-lacquer .section-pubs::before,
+.theme-lacquer .section-talks::before {
+  background-image:url(../../../img/lacquer.svg);
+  background-size:1400px auto;
+}
+.theme-lacquer .section-news::before  { background-position:22% 84%; }
+.theme-lacquer .section-pubs::before  { background-position:80% 20%; }
+.theme-lacquer .section-talks::before { background-position:4% 60%; }
 .intro-screen .section-news::before,
 .intro-screen .section-pubs::before,
 .intro-screen .section-talks::before {
   opacity:0;
 }
 
-/* Links in lacquer red. The intro keeps its own. */
-.section-news a,  .section-news a:hover,
-.section-pubs a,  .section-pubs a:hover,
-.section-talks a, .section-talks a:hover,
-.page-panel a,    .page-panel a:hover {
-  color:var(--l-red);
-}
-.intro-screen .section-news a {
-  color:var(--l-red);
+/* Links in the theme's colour. The intro keeps its own. */
+section a, section a:hover,
+footer a,  footer a:hover,
+.page-panel a, .page-panel a:hover {
+  color:var(--link);
 }
 
-/* Round date pills; News keeps orange, Posters & Talks go lacquer red. */
+/* Round date pills; News keeps orange, Posters & Talks take the theme's. */
 .dated-date {
   border-radius:999px;
 }
 .section-talks .dated-date {
-  background-color:var(--l-red);
+  background-color:var(--talk-pill);
 }
 
-/* Publications: cards edged gold for journals and vermilion for preprints,
-   with a black-and-gold or vermilion tag. */
+/* Publications: cards edged in one colour for journals and another for
+   preprints, with a matching tag. */
 .section-pubs .pub {
   padding:12px 16px;
-  border-left:8px solid var(--l-gold);
+  border-left:8px solid var(--pub-edge);
   border-radius:8px;
-  background-color:#fffaf0;
-  box-shadow:inset 0 0 0 1px #e8d6a8;
+  background-color:var(--pub-bg);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06);
 }
 .section-pubs .pub-preprint {
-  border-left-color:var(--l-vermilion);
-  background-color:#fdf0e8;
+  border-left-color:var(--pre-edge);
+  background-color:var(--pre-bg);
 }
 .pub-tag {
   display:inline-block;
   margin-bottom:4px;
   padding:1px 9px;
   border-radius:999px;
-  background-color:var(--l-black);
-  color:var(--l-gold-light);
+  background-color:var(--pub-tag-bg);
+  color:var(--pub-tag-fg);
   font-size:11px;
   font-weight:bold;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
 .pub-preprint .pub-tag {
-  background-color:var(--l-vermilion);
-  color:#fff;
+  background-color:var(--pre-tag-bg);
+  color:var(--pre-tag-fg);
 }
 
-/* Contact links as round buttons in lacquer colours, ringed in gold. */
+/* Contact links as round buttons in the theme's colours. */
 .contact-icons {
   display:flex;
   flex-wrap:wrap;
@@ -509,7 +584,7 @@ footer .container {
   font-size:24px;
   line-height:52px;
   text-align:center;
-  box-shadow:0 0 0 2px var(--l-gold), 0 2px 6px rgba(0,0,0,0.25);
+  box-shadow:var(--btn-ring);
   -webkit-transition:transform .15s;
           transition:transform .15s;
 }
@@ -523,19 +598,17 @@ footer .container {
   .contact-icons .contact-item i {
     line-height:52px;
   }
-  #email-link             { background-color:var(--l-vermilion); }
-  .contact-google-scholar { background-color:var(--l-black); }
+  #email-link             { background-color:var(--btn-email); }
+  .contact-google-scholar { background-color:var(--btn-scholar); }
   .contact-github         { background-color:#333; }
-  .contact-linkedin       { background-color:var(--l-brown); }
+  .contact-linkedin       { background-color:var(--btn-linkedin); }
   .contact-orcid          { background-color:#a6ce39; }
-  .contact-cv             { background-color:var(--l-red); }
-  /* Lotus-leaf green with a gold butterfly: a yellow button would vanish on
-     the gold screen. */
+  .contact-cv             { background-color:var(--btn-cv); }
   .contact-icons .contact-bluesky,
   .contact-icons .contact-bluesky:hover,
   .contact-icons .contact-bluesky:focus {
-    background-color:var(--l-jade);
-    color:var(--l-gold-light);
+    background-color:var(--btn-bluesky);
+    color:var(--btn-bluesky-fg);
   }
   /* The CV button, and the email one once clicked, carry text: a pill. */
   .contact-icons .contact-item.contact-cv,
@@ -616,6 +689,54 @@ footer .container {
     color:#fdf3df;
   }
 
+/* Projects index: one large framed link per project. */
+.project-links {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:28px;
+  margin-top:8px;
+}
+  .page-panel a.project-link {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:24px 26px;
+    border-left:8px solid var(--l-vermilion);
+    border-radius:8px;
+    background-color:#fffaf0;
+    box-shadow:0 0 0 2px var(--l-gold), 0 6px 16px rgba(0,0,0,0.12);
+    color:#2b2118;
+    text-decoration:none;
+    -webkit-transition:transform .15s, box-shadow .15s;
+            transition:transform .15s, box-shadow .15s;
+  }
+  .page-panel a.project-link:hover,
+  .page-panel a.project-link:focus {
+    transform:translateY(-3px);
+    box-shadow:0 0 0 2px var(--l-gold), 0 10px 22px rgba(0,0,0,0.2);
+  }
+  .project-link-title {
+    color:var(--l-red);
+    font-size:26px;
+    font-weight:bold;
+  }
+  .project-link-text {
+    font-size:17px;
+    line-height:1.45;
+  }
+  .project-link-meta {
+    color:#7a6a58;
+    font-size:14px;
+  }
+.back-link {
+  margin:0 0 8px;
+  font-size:15px;
+  font-weight:bold;
+}
+  .back-link a {
+    text-decoration:none;
+  }
+
 /* Photo gallery on the Art page: square-ish tiles framed like the panels;
    each opens the full photo. */
 .gallery {
@@ -672,8 +793,17 @@ footer .container {
     width:auto;
     height:24px;
     border-right:0;
-    border-bottom:3px solid var(--l-gold);
-    border-radius:6px 6px 0 0;
+    border-bottom:var(--strip-border);
+    border-radius:var(--panel-radius) var(--panel-radius) 0 0;
+  }
+  .theme-jungle .section-news::before,
+  .theme-jungle .section-pubs::before,
+  .theme-jungle .section-talks::before {
+    background-size:500px auto;
+  }
+  .theme-lacquer .section-news::before,
+  .theme-lacquer .section-pubs::before,
+  .theme-lacquer .section-talks::before {
     background-size:700px auto;
   }
   .contact-icons {

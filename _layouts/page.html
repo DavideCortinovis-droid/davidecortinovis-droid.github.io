@@ -10,13 +10,16 @@ the lacquer painting, with the content on one ivory panel.
 <head>
   {% include head.html %}
 </head>
-<body class="subpage">
+<body class="subpage theme-lacquer">
 
   {% include header.html %}
 
   <main class="container page-panel">
     <div class="row">
       <div class="col-md-10 col-md-offset-1 page-body">
+        {% if page.back_url %}
+          <p class="back-link"><a href="{{ site.baseurl }}{{ page.back_url }}">&larr; {{ page.back_text | default: 'Back' }}</a></p>
+        {% endif %}
         <h1 class="page-title">{{ page.title }}</h1>
         {{ content }}
       </div>
