@@ -37,6 +37,11 @@ header {
     font-weight:bold;
     font-size:18px;
   }
+    header h1 a,
+    header h1 a:hover {
+      color:inherit;
+      text-decoration:none;
+    }
   header h2 {
     margin:0;
     line-height:24px;
@@ -48,6 +53,10 @@ footer {
   line-height:20px;
   font-size:14px;
 }
+  footer a,
+  footer a:hover {
+    color:#9b2226;
+  }
 
 /*******************
  * SECTION
@@ -76,25 +85,34 @@ section {
   }
   section a,
   section a:hover {
-    color:#44a9eb;
+    color:#9b2226;
   }
 
 /*******************
  * INTRO SCREEN
  *******************/
+/* Gold leaf, as laid in Vietnamese lacquer painting: warm gold in faint square
+   sheets with a soft sheen. Fixed attachment keeps the sheets of the header and
+   the page lined up. Text is dark lacquer brown and links vermilion, because
+   white would not read on gold. */
 .intro-screen,
 .intro-screen header {
-  background-color:#44a9eb;
-  color:#fff;
+  background-color:#e3b23c;
+  background-image:
+    linear-gradient(135deg, rgba(255,244,200,0.45), rgba(255,244,200,0) 35%, rgba(255,244,200,0.25) 65%, rgba(150,100,0,0.12)),
+    repeating-linear-gradient(0deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, rgba(120,80,0,0.22) 0 1px, transparent 1px 120px);
+  background-attachment:fixed;
+  color:#2a0906;
 }
   .intro-screen h1,
   .intro-screen h2,
   .intro-screen h3 {
-    color:#fff;
+    color:#2a0906;
   }
   .intro-screen a,
   .intro-screen a:hover {
-    color:#fff59d;
+    color:#9b2226;
   }
 
 /*******************
@@ -254,33 +272,101 @@ header {
 }
 
 /*******************
- * COLOUR: WATERCOLOUR
+ * HEADER LINKS
  *******************/
-/* Once the page turns white, soft watercolour washes (img/watercolour.svg)
-   fade in behind everything, and each section is a soft white card with a
-   faded strip of colour. The blue intro screen, its switch to white and the
-   orange headings are unchanged. */
-:root {
-  --w-pink:#ff8fab;
-  --w-yellow:#ffb703;
-  --w-sky:#8ecae6;
-  --w-green:#90be6d;
-  --w-violet:#c77dff;
-  --w-cyan:#4cc9f0;
-  /* Deeper shades of the washes, for text and white-on-colour labels. */
-  --w-blue-ink:#2b6f99;
-  --w-blue-deep:#3a8fb7;
-  --w-violet-deep:#9d4edd;
+/* Name and title on the left, page links on the right. On a phone the links
+   stay beside the name and the title drops underneath, so the fixed header
+   grows by no extra line. */
+.header-grid {
+  display:grid;
+  grid-template-columns:1fr auto;
+  grid-template-areas:"name nav" "title nav";
+  align-items:center;
+  column-gap:16px;
+}
+  .header-grid h1 { grid-area:name; }
+  .header-grid h2 { grid-area:title; }
+  .site-nav {
+    grid-area:nav;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:8px;
+  }
+    .site-nav a {
+      padding:6px 14px;
+      border:2px solid #c9a227;
+      border-radius:999px;
+      color:#9b2226;
+      font-size:15px;
+      font-weight:bold;
+      letter-spacing:.03em;
+      text-decoration:none;
+      -webkit-transition:background-color .2s, color .2s;
+              transition:background-color .2s, color .2s;
+    }
+    .site-nav a:hover,
+    .site-nav a:focus,
+    .site-nav a[aria-current="page"] {
+      background-color:#9b2226;
+      border-color:#9b2226;
+      color:#fdf3df;
+    }
+    /* On the gold intro screen: dark outlines, and dark fill when active. */
+    .intro-screen .site-nav a {
+      border-color:rgba(42,9,6,0.55);
+      color:#2a0906;
+    }
+    .intro-screen .site-nav a:hover,
+    .intro-screen .site-nav a:focus,
+    .intro-screen .site-nav a[aria-current="page"] {
+      background-color:#2a0906;
+      border-color:#2a0906;
+      color:#f6dc8a;
+    }
+
+@media (max-width:767px) {
+  .header-grid {
+    grid-template-areas:"name nav" "title title";
+    row-gap:4px;
+  }
+  .site-nav {
+    gap:4px;
+  }
+    .site-nav a {
+      padding:3px 9px;
+      border-width:1.5px;
+      font-size:13px;
+    }
 }
 
-/* The washes sit on a fixed layer so they stay put while the page scrolls,
-   and fade with the same .5s as the background colour. */
+/*******************
+ * COLOUR: LACQUER
+ *******************/
+/* After the gold intro, the page turns into a Vietnamese lacquer-style
+   painting (img/lacquer.svg, an original made for this site): black and red
+   lacquer, a silver-leaf moon, cranes, eggshell-inlay mountains, gold bamboo
+   and vermilion lotus. Sections sit on ivory panels framed gold, black, gold,
+   like a lacquered board. The orange headings are unchanged. */
+:root {
+  --l-black:#2a0906;
+  --l-red:#9b2226;
+  --l-vermilion:#c3311f;
+  --l-gold:#c9a227;
+  --l-gold-light:#f6dc8a;
+  --l-ivory:#fbf3e2;
+  --l-jade:#2f4a2a;
+  --l-brown:#6b4a0f;
+}
+
+/* The painting sits on a fixed layer so it stays put while the page scrolls,
+   and fades with the same .5s as the background colour. */
 body::before {
   content:"";
   position:fixed;
   top:0; right:0; bottom:0; left:0;
   z-index:-1;
-  background:url(../../../img/watercolour.svg) center / cover no-repeat;
+  background:url(../../../img/lacquer.svg) center / cover no-repeat;
   pointer-events:none;
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
@@ -289,34 +375,40 @@ body::before {
   opacity:0;
 }
 
-/* Cards: the intro, each list section and the footer. Slightly see-through,
-   so the washes glow faintly behind the text. */
+/* A gold and black rule under the white header, like a lacquer frame. */
+body:not(.intro-screen) header {
+  box-shadow:0 3px 0 var(--l-gold), 0 7px 0 var(--l-black);
+}
+
+/* Panels: the intro, each list section, the footer and the sub-pages. */
 #section-about,
 .section-news,
 .section-pubs,
 .section-talks,
-footer .container {
-  border-radius:18px;
-  background-color:rgba(255,255,255,0.9);
-  box-shadow:0 4px 30px rgba(120,80,160,0.12);
+footer .container,
+.page-panel {
+  border-radius:6px;
+  background-color:var(--l-ivory);
+  box-shadow:0 0 0 3px var(--l-gold), 0 0 0 7px var(--l-black), 0 0 0 9px var(--l-gold), 0 14px 34px rgba(0,0,0,0.5);
   -webkit-transition:background-color .5s, box-shadow .5s;
           transition:background-color .5s, box-shadow .5s;
 }
 #section-about {
-  margin-top:10px;
-  margin-bottom:36px;
+  margin-top:24px;
+  margin-bottom:48px;
 }
 .section-news,
 .section-pubs,
 .section-talks {
   position:relative;
-  margin-bottom:36px;
-  padding:36px 30px 36px 66px;
+  margin-bottom:48px;
+  padding:36px 30px 36px 90px;
 }
 footer .container {
+  margin-bottom:48px;
   padding-top:12px;
 }
-/* On the blue screen the cards dissolve into it. */
+/* On the gold screen the panels dissolve into it. */
 .intro-screen #section-about,
 .intro-screen .section-news,
 .intro-screen .section-pubs,
@@ -325,8 +417,9 @@ footer .container {
   box-shadow:none;
 }
 
-/* The colour strip down the left of each section, two washes bleeding into
-   each other and fading out to the right. Hidden on the blue screen. */
+/* The strip down the left of each section is a slice of the painting:
+   lotus for News, the moon for Publications, bamboo for Posters & Talks.
+   Hidden on the gold screen. */
 .section-news::before,
 .section-pubs::before,
 .section-talks::before {
@@ -334,69 +427,73 @@ footer .container {
   display:block;
   position:absolute;
   top:0; bottom:0; left:0;
-  width:30px;
-  border-radius:18px 0 0 18px;
-  opacity:.85;
-  -webkit-mask-image:linear-gradient(90deg, #000 55%, transparent);
-          mask-image:linear-gradient(90deg, #000 55%, transparent);
+  width:60px;
+  border-right:3px solid var(--l-gold);
+  border-radius:6px 0 0 6px;
+  background-image:url(../../../img/lacquer.svg);
+  background-size:1400px auto;
   -webkit-transition:opacity .5s;
           transition:opacity .5s;
 }
-.section-news::before  { background:linear-gradient(var(--w-pink), var(--w-yellow)); }
-.section-pubs::before  { background:linear-gradient(var(--w-sky), var(--w-green)); }
-.section-talks::before { background:linear-gradient(var(--w-violet), var(--w-cyan)); }
+.section-news::before  { background-position:22% 84%; }
+.section-pubs::before  { background-position:80% 20%; }
+.section-talks::before { background-position:4% 60%; }
 .intro-screen .section-news::before,
 .intro-screen .section-pubs::before,
 .intro-screen .section-talks::before {
   opacity:0;
 }
 
-/* Links in the sections in a deep watercolour blue. The intro keeps its own. */
+/* Links in lacquer red. The intro keeps its own. */
 .section-news a,  .section-news a:hover,
 .section-pubs a,  .section-pubs a:hover,
-.section-talks a, .section-talks a:hover {
-  color:var(--w-blue-ink);
+.section-talks a, .section-talks a:hover,
+.page-panel a,    .page-panel a:hover {
+  color:var(--l-red);
+}
+.intro-screen .section-news a {
+  color:var(--l-red);
 }
 
-/* Round date pills; News keeps orange, Posters & Talks go violet. */
+/* Round date pills; News keeps orange, Posters & Talks go lacquer red. */
 .dated-date {
   border-radius:999px;
 }
 .section-talks .dated-date {
-  background-color:var(--w-violet-deep);
+  background-color:var(--l-red);
 }
 
-/* Publications: tinted cards, sky blue for journals and yellow for preprints,
-   with a matching tag. */
+/* Publications: cards edged gold for journals and vermilion for preprints,
+   with a black-and-gold or vermilion tag. */
 .section-pubs .pub {
   padding:12px 16px;
-  border-left:8px solid var(--w-sky);
-  border-radius:12px;
-  background-color:#f2f9fc;
+  border-left:8px solid var(--l-gold);
+  border-radius:8px;
+  background-color:#fffaf0;
+  box-shadow:inset 0 0 0 1px #e8d6a8;
 }
 .section-pubs .pub-preprint {
-  border-left-color:var(--w-yellow);
-  background-color:#fff8e6;
+  border-left-color:var(--l-vermilion);
+  background-color:#fdf0e8;
 }
 .pub-tag {
   display:inline-block;
   margin-bottom:4px;
   padding:1px 9px;
   border-radius:999px;
-  background-color:var(--w-blue-deep);
-  color:#fff;
+  background-color:var(--l-black);
+  color:var(--l-gold-light);
   font-size:11px;
   font-weight:bold;
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-/* Dark text on yellow: white would not show. */
 .pub-preprint .pub-tag {
-  background-color:var(--w-yellow);
-  color:#4a3000;
+  background-color:var(--l-vermilion);
+  color:#fff;
 }
 
-/* Contact links as round buttons in deeper shades of the washes. */
+/* Contact links as round buttons in lacquer colours, ringed in gold. */
 .contact-icons {
   display:flex;
   flex-wrap:wrap;
@@ -412,7 +509,7 @@ footer .container {
   font-size:24px;
   line-height:52px;
   text-align:center;
-  box-shadow:0 2px 6px rgba(0,0,0,0.18);
+  box-shadow:0 0 0 2px var(--l-gold), 0 2px 6px rgba(0,0,0,0.25);
   -webkit-transition:transform .15s;
           transition:transform .15s;
 }
@@ -426,18 +523,19 @@ footer .container {
   .contact-icons .contact-item i {
     line-height:52px;
   }
-  #email-link             { background-color:#e85a7f; }
-  .contact-google-scholar { background-color:var(--w-blue-deep); }
+  #email-link             { background-color:var(--l-vermilion); }
+  .contact-google-scholar { background-color:var(--l-black); }
   .contact-github         { background-color:#333; }
-  .contact-linkedin       { background-color:#5a9e3d; }
+  .contact-linkedin       { background-color:var(--l-brown); }
   .contact-orcid          { background-color:#a6ce39; }
-  .contact-cv             { background-color:var(--w-violet-deep); }
-  /* Dark icon on yellow: white would not show. */
+  .contact-cv             { background-color:var(--l-red); }
+  /* Lotus-leaf green with a gold butterfly: a yellow button would vanish on
+     the gold screen. */
   .contact-icons .contact-bluesky,
   .contact-icons .contact-bluesky:hover,
   .contact-icons .contact-bluesky:focus {
-    background-color:var(--w-yellow);
-    color:#4a3000;
+    background-color:var(--l-jade);
+    color:var(--l-gold-light);
   }
   /* The CV button, and the email one once clicked, carry text: a pill. */
   .contact-icons .contact-item.contact-cv,
@@ -452,12 +550,119 @@ footer .container {
     vertical-align:baseline;
   }
 
-/* On a phone the colour strip runs across the top of each card instead. */
+/*******************
+ * SUB-PAGES (Projects, Art)
+ *******************/
+.page-panel {
+  margin-top:24px;
+  margin-bottom:48px;
+  padding-top:40px;
+  padding-bottom:40px;
+}
+  .page-body {
+    font-size:17px;
+    line-height:1.6;
+    color:#2b2118;
+  }
+  .page-title {
+    margin:0 0 24px;
+    color:#ff5722;
+    font-size:40px;
+    font-weight:bold;
+  }
+  .page-body h2 {
+    margin:40px 0 4px;
+    padding-top:24px;
+    border-top:3px solid var(--l-gold);
+    color:var(--l-red);
+    font-size:28px;
+    font-weight:bold;
+  }
+  .page-body h2:first-of-type {
+    margin-top:8px;
+  }
+  .page-body h3 {
+    margin:28px 0 8px;
+    color:#ff5722;
+    font-size:21px;
+    font-weight:bold;
+  }
+  .page-body .meta {
+    margin-bottom:20px;
+    color:#7a6a58;
+    font-size:15px;
+  }
+  .page-body blockquote {
+    margin:24px 0;
+    padding:12px 20px;
+    border-left:6px solid var(--l-vermilion);
+    background-color:#fdf0e8;
+    font-size:17px;
+  }
+  /* A row of link buttons under a project. */
+  .page-body .link-row a {
+    display:inline-block;
+    margin:4px 6px 4px 0;
+    padding:5px 14px;
+    border:2px solid var(--l-gold);
+    border-radius:999px;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+  }
+  .page-body .link-row a:hover {
+    background-color:var(--l-red);
+    border-color:var(--l-red);
+    color:#fdf3df;
+  }
+
+/* Photo gallery on the Art page: square-ish tiles framed like the panels;
+   each opens the full photo. */
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:22px;
+  margin:20px 0 8px;
+  padding:0;
+  list-style:none;
+}
+  .gallery figure {
+    margin:0;
+  }
+  .gallery a {
+    display:block;
+    border-radius:4px;
+    box-shadow:0 0 0 3px var(--l-gold), 0 0 0 5px var(--l-black), 0 6px 14px rgba(0,0,0,0.3);
+    overflow:hidden;
+  }
+  .gallery img {
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    -webkit-transition:transform .3s;
+            transition:transform .3s;
+  }
+  .gallery a:hover img {
+    transform:scale(1.04);
+  }
+  .gallery figcaption {
+    margin-top:10px;
+    color:#5c4a38;
+    font-size:14px;
+    line-height:1.4;
+  }
+.gallery-empty {
+  color:#7a6a58;
+  font-style:italic;
+}
+
+/* On a phone the strip runs across the top of each panel instead. */
 @media (max-width:767px) {
   .section-news,
   .section-pubs,
   .section-talks {
-    padding:40px 16px 24px;
+    padding:44px 16px 24px;
   }
   .section-news::before,
   .section-pubs::before,
@@ -465,14 +670,12 @@ footer .container {
     right:0;
     bottom:auto;
     width:auto;
-    height:20px;
-    border-radius:18px 18px 0 0;
-    -webkit-mask-image:linear-gradient(180deg, #000 45%, transparent);
-            mask-image:linear-gradient(180deg, #000 45%, transparent);
+    height:24px;
+    border-right:0;
+    border-bottom:3px solid var(--l-gold);
+    border-radius:6px 6px 0 0;
+    background-size:700px auto;
   }
-  .section-news::before  { background:linear-gradient(90deg, var(--w-pink), var(--w-yellow)); }
-  .section-pubs::before  { background:linear-gradient(90deg, var(--w-sky), var(--w-green)); }
-  .section-talks::before { background:linear-gradient(90deg, var(--w-violet), var(--w-cyan)); }
   .contact-icons {
     gap:8px;
   }
@@ -494,4 +697,14 @@ footer .container {
     margin-left:6px;
     font-size:15px;
   }
+  .page-panel {
+    padding-top:28px;
+    padding-bottom:28px;
+  }
+    .page-title {
+      font-size:32px;
+    }
+    .page-body h2 {
+      font-size:24px;
+    }
 }

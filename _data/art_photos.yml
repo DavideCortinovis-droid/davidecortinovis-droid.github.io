@@ -1,0 +1,17 @@
+# Photos shown in the gallery on the Art page (/art/), in this order.
+#
+# To add a photo:
+#   1. Put the image file in the img/art/ folder (a JPEG around 1600 px wide
+#      keeps the page quick to load).
+#   2. Add an entry below, copying the commented example.
+#
+#   file    - required, the path to the image, starting with /img/art/
+#   caption - optional, shown under the photo
+#   alt     - recommended, a short description for people using screen readers
+#
+# While the list is empty, the page says "Photos coming soon".
+#
+# - file: /img/art/example.jpg
+#   caption: Where it was taken, or what it shows
+#   alt: A short description of the photo
+[]

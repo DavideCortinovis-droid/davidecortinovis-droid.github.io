@@ -1,0 +1,73 @@
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% comment %}
+    Shared by every page. A sub-page sets `title` and `description` in its
+    front matter; the homepage sets neither and falls back to the site's own.
+  {% endcomment %}
+  {% if page.title %}{% assign page_title = page.title | append: ' — ' | append: site.title %}{% else %}{% assign page_title = site.title %}{% endif %}
+  {% assign page_description = page.description | default: site.description | strip_newlines | strip %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  {% if site.google_site_verification %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {% endif %}
+
+  <!-- Carried over from the previous Hugo site (assets/media/icon.png). -->
+  <link rel="icon" type="image/png" href="{{ site.baseurl }}/img/icon.png">
+  <link rel="apple-touch-icon" href="{{ site.baseurl }}/img/icon.png">
+
+  {% assign site_root = site.url | append: site.baseurl %}
+  {% assign photo_url = site_root | append: site.data.personal.picture %}
+  <link rel="canonical" href="{{ site_root }}{{ page.url | replace: 'index.html', '' }}">
+
+  <!-- Link previews when the page is shared. -->
+  <meta property="og:type" content="{% if page.title %}website{% else %}profile{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if page.title %}{{ page_title }}{% else %}{{ site.data.personal.name }} — {{ site.data.personal.label }}{% endif %}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:url" content="{{ site_root }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="{{ photo_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{% if page.title %}{{ page_title }}{% else %}{{ site.data.personal.name }} — {{ site.data.personal.label }}{% endif %}">
+  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:image" content="{{ photo_url }}">
+
+  {% unless page.title %}
+  {% comment %}
+    Tells Google this page is one person rather than a generic document, and
+    ties the profiles together as the same entity. The email is deliberately
+    left out: it would undo the obfuscation on the page itself.
+  {% endcomment %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.data.personal.name | jsonify }},
+    "url": {{ site_root | append: '/' | jsonify }},
+    "image": {{ photo_url | jsonify }},
+    "jobTitle": {{ site.data.personal.label | jsonify }},
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Western University",
+      "url": "https://www.uwo.ca/"
+    },
+    "sameAs": [
+      {% for profile in site.data.personal.profiles %}{{ profile.url | jsonify }}{% unless forloop.last %},
+      {% endunless %}{% endfor %}
+    ]
+  }
+  </script>
+  {% endunless %}
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/albertine/css/default.css">
+
+  <!-- Javascript -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>

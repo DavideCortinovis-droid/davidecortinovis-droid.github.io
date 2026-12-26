@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+
+<!--
+Layout for the site's other pages (Projects, Art). Same head, header and
+footer as the homepage, but no blue-to-white intro: the page opens straight on
+the lacquer painting, with the content on one ivory panel.
+-->
+
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body class="subpage">
+
+  {% include header.html %}
+
+  <main class="container page-panel">
+    <div class="row">
+      <div class="col-md-10 col-md-offset-1 page-body">
+        <h1 class="page-title">{{ page.title }}</h1>
+        {{ content }}
+      </div>
+    </div>
+  </main>
+
+  {% include footer.html %}
+
+</body>
+</html>

@@ -44,6 +44,20 @@ python3 -c "import base64;print(base64.b64encode(b'new@address.here').decode())"
 The `email` field beside it is the placeholder shown on hover before the click,
 and the fallback for anyone browsing without JavaScript.
 
+## Pages
+
+- **Home** (`index.html`, layout `_layouts/albertine.html`): intro, news,
+  publications and talks, all filled from the files in `_data/`.
+- **Projects** (`projects.md`) and **Art** (`art.md`) use `_layouts/page.html`.
+  Edit their text directly; it is ordinary Markdown.
+- The head, header (with the page links) and footer are shared, in `_includes/`.
+
+### Adding photos to the Art page
+
+1. Put the image in `img/art/` (a JPEG about 1600 px wide loads quickly).
+2. Add an entry to `_data/art_photos.yml`: `file`, and optionally `caption`
+   and `alt`. The file itself shows an example.
+
 ## Local preview
 
 ```bash
