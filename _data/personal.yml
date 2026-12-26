@@ -17,10 +17,11 @@ picture: /img/profile-picture.jpg
 email: dcortino (at symbol) uwo.ca
 email_encoded: ZGNvcnRpbm9AdXdvLmNh
 
-# The CV lives on Google Drive so it can be replaced without a commit here.
-# Update the file in Drive and this link keeps working; no copy is kept in this
-# repo. Leave blank to hide the CV link entirely.
-cv: https://drive.google.com/file/d/1IHHp2s0nADxj9yHeIRNJXdGRDKSmVs-i/view
+# The CV is a PDF in this repo, at files/cv-davide-cortinovis.pdf. To update
+# it, replace that file with the new PDF under the same name, so this link
+# never has to change. An absolute URL (for example a Google Drive link) also
+# works here. Leave blank to hide the CV link entirely.
+cv: /files/cv-davide-cortinovis.pdf
 
 profiles:
   -
