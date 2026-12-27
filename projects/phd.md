@@ -11,7 +11,7 @@ description: >
 ---
 
 
-<p class="meta">University of Trento · Center for Mind/Brain Sciences · 2021–2025 · Supervised by Stefania Bracci</p>
+<p class="meta">University of Trento</p>
 
 ### Action-related organization of object representations in human visual cortex and topographic models
 

@@ -701,8 +701,11 @@ footer a,  footer a:hover,
   }
 
 /* A figure inside a project page; the image opens full size. */
+/* Kept to about two thirds of the text width, centred, so it does not
+   dominate the page; the image opens full size when clicked. */
 .page-body .page-figure {
-  margin:24px 0 20px;
+  max-width:620px;
+  margin:24px auto 20px;
 }
   .page-body .page-figure img {
     display:block;
