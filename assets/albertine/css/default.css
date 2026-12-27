@@ -321,15 +321,21 @@ header {
 @media (max-width:767px) {
   .header-grid {
     grid-template-areas:"name nav" "title title";
+    column-gap:8px;
     row-gap:4px;
   }
+  /* Keep the name on one line beside the buttons. */
+  .header-grid h1 {
+    white-space:nowrap;
+  }
   .site-nav {
-    gap:4px;
+    gap:3px;
   }
     .site-nav a {
-      padding:3px 9px;
+      padding:2px 7px;
       border-width:1.5px;
-      font-size:13px;
+      font-size:12px;
+      letter-spacing:0;
     }
 }
 
@@ -692,6 +698,25 @@ footer a,  footer a:hover,
     background-color:var(--l-red);
     border-color:var(--l-red);
     color:#fdf3df;
+  }
+
+/* A figure inside a project page; the image opens full size. */
+.page-body .page-figure {
+  margin:24px 0 20px;
+}
+  .page-body .page-figure img {
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:4px;
+    background-color:#fff;
+    box-shadow:0 0 0 1px #e8d6a8;
+  }
+  .page-body .page-figure figcaption {
+    margin-top:10px;
+    color:#5c4a38;
+    font-size:14px;
+    line-height:1.45;
   }
 
 /* Projects index: one large framed link per project. */
